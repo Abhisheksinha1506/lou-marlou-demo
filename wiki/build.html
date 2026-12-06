@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Build &amp; Testing</title>
+<style>body{font-family:Georgia,serif;max-width:720px;margin:2em auto;background:#f7f2e7;color:#2b2118}a{color:#7a4a21}code{background:#e8dcc4;padding:1px 4px}</style></head>
+<body><p><a href="index.html">&larr; Wiki</a></p>
+<h1>Build &amp; Testing</h1>
+<p>No build step is required — the game is plain HTML5 + JavaScript.</p>
+<pre>node game/tests/smoke.js</pre>
+<p>The smoke test loads <code>data.js</code> and <code>sim.js</code> into a Node VM context and exercises the full game: scene integrity, icon selection, Look/Talk/Use verbs, dialog gating, inventory, item combining, the key-door chain, feeding Catty, and the ending. 29 assertions, all passing.</p>
+<p>Run the game by opening <code>game/index.html</code> in a browser, or serve the folder with any static file server.</p></body></html>

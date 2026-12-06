@@ -1,0 +1,1 @@
+A 2001-era point-and-click adventure tribute. Guide Lou and his cat friend Marlou through five scenes using the classic icon verbs — Walk, Look, Talk, Use — with an inventory, item combining, and dialog trees. Find the key, feed Catty, and get the balloon back down from the oak tree.
