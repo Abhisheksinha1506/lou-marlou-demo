@@ -2,7 +2,6 @@ adventure
 game
 html5
 point-and-click
-fan-game
 browser-game
 html5-canvas
 javascript

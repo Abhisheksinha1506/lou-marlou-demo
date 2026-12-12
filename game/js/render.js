@@ -198,7 +198,7 @@ function draw(s, hover, now) {
     ctx.fillStyle = '#c89050'; ctx.font = 'bold 56px monospace';
     ctx.fillText('OAK TREE BALLOON', cw / 2, ch * 0.35 + 60);
     ctx.fillStyle = '#999'; ctx.font = '15px monospace';
-    ctx.fillText('Unofficial fan game', cw / 2, ch * 0.55);
+    ctx.fillText('One boy, one cat, one lost balloon', cw / 2, ch * 0.55);
     ctx.fillStyle = '#e8d8a0'; ctx.font = '16px monospace';
     ctx.fillText('Point & click: WALK / LOOK / TALK / USE icons,', cw / 2, ch * 0.62);
     ctx.fillText('inventory on the right, dialog trees, item combine.', cw / 2, ch * 0.62 + 24);

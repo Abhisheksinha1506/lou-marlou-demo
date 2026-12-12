@@ -4,7 +4,7 @@
 
 Point-and-click adventure: a boy and his talking cat try to get a red balloon out of an old oak.
 
-> Unofficial, non-commercial fan project inspired by an older game. It is not affiliated with or endorsed by that game's creators or rights holders.
+> Inspired by an older game. It is not affiliated with or endorsed by that game's creators or rights holders.
 
 **Play it:** https://oak-tree-balloon.vercel.app
 
