@@ -1,10 +1,10 @@
-// The Adventures of Lou, Marlou — canvas renderer:
-// scene backdrops, hotspots, Lou/Catty figures, icon bar,
+// Oak Tree Balloon — canvas renderer:
+// scene backdrops, hotspots, Ned/Tabby figures, icon bar,
 // inventory bar, dialog box. Flat-color storybook style.
 (function (root) {
 'use strict';
 const D = root.LM_DATA;
-const { SCENES } = D;
+const { SCENES, ICONS } = D;
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
@@ -54,7 +54,7 @@ function drawSceneArt(s, cw, ch) {
 }
 
 function drawLou(s, cw, ch) {
-  // Lou stands near clicked hotspot or center
+  // Ned stands near clicked hotspot or center
   const x = (s.playerX || 0.5) * cw;
   const y = (s.playerY || 0.7) * ch;
   ctx.save();
@@ -71,7 +71,7 @@ function drawLou(s, cw, ch) {
   ctx.restore();
 }
 
-function drawCatty(s, cw, ch, t) {
+function drawTabby(s, cw, ch, t) {
   if (s.sceneId !== 'street') return;
   const x = cw * 0.68, y = ch * 0.78 + Math.sin(t * 0.002) * 1.5;
   ctx.save(); ctx.translate(x, y);
@@ -157,7 +157,7 @@ function drawUI(s, cw, ch) {
     ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 2;
     ctx.strokeRect(cw * 0.1, ch - bh - 10, cw * 0.8, bh);
     ctx.fillStyle = '#e8d8a0'; ctx.font = 'bold 15px monospace'; ctx.textAlign = 'left';
-    const who = s.dialog.who === 'catty' ? 'Catty' : 'The Sofa';
+    const who = s.dialog.who === 'tabby' ? 'Tabby' : 'The Sofa';
     ctx.fillText(who + ':', cw * 0.1 + 20, ch - bh + 14);
     ctx.fillStyle = '#ddd'; ctx.font = '14px monospace';
     wrapText(ctx, s.dialog.text, cw * 0.1 + 20, ch - bh + 40, cw * 0.8 - 40, 20);
@@ -194,11 +194,11 @@ function draw(s, hover, now) {
     ctx.fillStyle = '#14101c'; ctx.fillRect(0, 0, cw, ch);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#e8d8a0'; ctx.font = 'bold 44px monospace';
-    ctx.fillText("THE ADVENTURES OF", cw / 2, ch * 0.35);
+    ctx.fillText("NED & BISCUIT IN", cw / 2, ch * 0.35);
     ctx.fillStyle = '#c89050'; ctx.font = 'bold 56px monospace';
-    ctx.fillText('LOU & MARLOU', cw / 2, ch * 0.35 + 60);
+    ctx.fillText('OAK TREE BALLOON', cw / 2, ch * 0.35 + 60);
     ctx.fillStyle = '#999'; ctx.font = '15px monospace';
-    ctx.fillText('Demo — Chapter 1 (Tiao Productions tribute)', cw / 2, ch * 0.55);
+    ctx.fillText('Unofficial fan game', cw / 2, ch * 0.55);
     ctx.fillStyle = '#e8d8a0'; ctx.font = '16px monospace';
     ctx.fillText('Point & click: WALK / LOOK / TALK / USE icons,', cw / 2, ch * 0.62);
     ctx.fillText('inventory on the right, dialog trees, item combine.', cw / 2, ch * 0.62 + 24);
@@ -213,7 +213,7 @@ function draw(s, hover, now) {
     ctx.fillStyle = '#a0d080'; ctx.font = 'bold 48px monospace';
     ctx.fillText('CHAPTER 1 COMPLETE', cw / 2, ch * 0.4);
     ctx.fillStyle = '#ccc'; ctx.font = '17px monospace';
-    ctx.fillText('Marlou has her balloon back. Lou has proven', cw / 2, ch * 0.5);
+    ctx.fillText('Biscuit has her balloon back. Ned has proven', cw / 2, ch * 0.5);
     ctx.fillText('he can be useful for something other than', cw / 2, ch * 0.5 + 26);
     ctx.fillText('losing keys.', cw / 2, ch * 0.5 + 52);
     ctx.fillStyle = '#e8d8a0'; ctx.font = '15px monospace';
@@ -222,7 +222,7 @@ function draw(s, hover, now) {
   }
 
   drawSceneArt(s, cw, ch);
-  drawCatty(s, cw, ch, now || 0);
+  drawTabby(s, cw, ch, now || 0);
   drawLou(s, cw, ch);
   drawHotspots(s, cw, ch, hover);
   drawUI(s, cw, ch);

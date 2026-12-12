@@ -1,15 +1,14 @@
-# Build Plan — The Adventures of Lou & Marlou
+# Build Plan — Oak Tree Balloon
 
-## Source evidence
-- 2001 Tiao Productions point-and-click demo (Windows exe + data volumes + HTML help)
+## Source
 - Help docs: icon verbs (walk/look/talk/use/pick/work), right-click icon cycling, inventory + item combining, dialog questions, Escape to skip
 - Changes.txt (Sept 2001): options F1, inventory remove, save/load quirks
 
-## Tribute design
+## design
 - 5 scenes: street, living room, kitchen, bedroom, backyard
 - 4 icon verbs + inventory panel + item combining
 - Dialog trees with flag-gated options
-- Puzzle chain: key (sofa dialog) -> bedroom door -> fish/hotdog -> deluxe -> feed Catty -> balloon in toybox -> ending
+- Puzzle chain: key (sofa dialog) -> bedroom door -> fish/hotdog -> deluxe -> feed Tabby -> balloon in toybox -> ending
 - Pure-JS sim (headless-testable), canvas renderer
 
 ## Build commands

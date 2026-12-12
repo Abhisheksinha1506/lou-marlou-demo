@@ -1,5 +1,8 @@
 adventure
 game
-point-and-click
 html5
-tribute
+point-and-click
+fan-game
+browser-game
+html5-canvas
+javascript

@@ -1,4 +1,4 @@
-// The Adventures of Lou, Marlou (demo) — simulation core
+// Oak Tree Balloon (demo) — simulation core
 // Point-and-click adventure engine: scenes, icon modes (walk/look/
 // talk/use), hotspots, dialog trees, inventory + combine, flags.
 // Headless-testable: all state in one object, no DOM.
@@ -26,7 +26,7 @@ function newGame() {
 function start(s) {
   s.scene = 'play';
   s.sceneId = 'street';
-  say(s, 'The Adventures of Lou, Marlou — Demo (Chapter 1)', 4);
+  say(s, 'Oak Tree Balloon — Demo (Chapter 1)', 4);
 }
 
 function say(s, text, dur) { s.msg = text; s.msgT = dur || 3; }
@@ -52,11 +52,11 @@ function selectInv(s, id) {
 
 // dialog tree: each entry {q, a, once?, requiresFlag?, setsFlag?}
 const DIALOGS = {
-  catty: [
-    { q: 'Hello, Catty!', a: 'Mrow! (She flicks her tail.)', once: 'met_catty' },
-    { q: 'What do you want?', a: 'Mrow mrow! (She stares at the kitchen window.)', requiresFlag: 'met_catty' },
-    { q: 'Fish?', a: 'MRRRROWWW! (Excited purring.)', requiresFlag: 'met_catty', setsFlag: 'catty_wants_fish' },
-    { q: 'Did you lose something?', a: 'Mrow! (She points her nose at the oak tree outside.)', requiresFlag: 'catty_wants_fish', setsFlag: 'catty_hint' },
+  tabby: [
+    { q: 'Hello, Tabby!', a: 'Mrow! (She flicks her tail.)', once: 'met_tabby' },
+    { q: 'What do you want?', a: 'Mrow mrow! (She stares at the kitchen window.)', requiresFlag: 'met_tabby' },
+    { q: 'Fish?', a: 'MRRRROWWW! (Excited purring.)', requiresFlag: 'met_tabby', setsFlag: 'tabby_wants_fish' },
+    { q: 'Did you lose something?', a: 'Mrow! (She points her nose at the oak tree outside.)', requiresFlag: 'tabby_wants_fish', setsFlag: 'tabby_hint' },
   ],
   sofa: [
     { q: 'Search the sofa.', a: 'Dust, a remote, and... a brass key! You take it.', setsFlag: 'has_key_hint', action: 'give_key' },
@@ -109,8 +109,8 @@ function dialogAction(s) {
 // LOOK text per hotspot (with flag variants)
 function lookText(s, id) {
   const L = {
-    catty: s.flags.met_catty ? 'Catty watches you with green eyes.' : 'A fat orange cat. She stares at you.',
-    door: 'The front door. Locked tight — Lou lost the key again.',
+    tabby: s.flags.met_tabby ? 'Tabby watches you with green eyes.' : 'A fat orange cat. She stares at you.',
+    door: 'The front door. Locked tight — Ned lost the key again.',
     hydrant: 'A fire hydrant. Painted over many times.',
     sign: '"FOR SALE" — the neighbors keep asking about the house.',
     sofa: 'A comfy sofa. Something glints underneath.',
@@ -122,12 +122,12 @@ function lookText(s, id) {
     counter: 'Crumbs and a forgotten sandwich.',
     stove: 'Four burners. One is slightly crooked.',
     door_living: 'Back to the living room.',
-    bed: 'Lou\'s bed. The sheets are bumpy.',
+    bed: 'Ned\'s bed. The sheets are bumpy.',
     toybox: 'A toy box. Something red glints inside.',
-    poster: 'A rocket poster. Lou wants to be an astronaut.',
+    poster: 'A rocket poster. Ned wants to be an astronaut.',
     door_living2: 'Back downstairs.',
     tree: 'An old oak. Something red is tangled in the branches.',
-    balloon: 'A red balloon — Marlou\'s! It drifted up here.',
+    balloon: 'A red balloon — Biscuit\'s! It drifted up here.',
     shed: 'A dusty shed. Locked.',
     gate: 'The garden gate. It sticks.',
   };
@@ -152,7 +152,7 @@ function useHotspot(s, id) {
     case 'fridge':
       if (!s.flags.fridge_open) {
         s.flags.fridge_open = true;
-        if (!hasItem(s, 'fish')) { give(s, 'fish'); say(s, 'Inside: a tinned fish. Catty food!', 3); }
+        if (!hasItem(s, 'fish')) { give(s, 'fish'); say(s, 'Inside: a tinned fish. Tabby food!', 3); }
         else say(s, 'Just condiments now.', 2);
       } else say(s, 'Empty fridge.', 2);
       break;
@@ -167,7 +167,7 @@ function useHotspot(s, id) {
     case 'toybox':
       if (!hasItem(s, 'balloon') && s.flags.can_reach_balloon) {
         give(s, 'balloon'); s.flags.got_balloon = true;
-        say(s, 'Catty left something in the toy box — the red balloon! Marlou will love this!', 3);
+        say(s, 'Tabby left something in the toy box — the red balloon! Biscuit will love this!', 3);
         s.scene = 'ending';
       } else if (s.flags.can_reach_balloon) {
         say(s, 'The toy box is empty now.', 2);
@@ -177,22 +177,22 @@ function useHotspot(s, id) {
       break;
     case 'tree':
       if (hasItem(s, 'balloon')) { say(s, 'The balloon is already yours.', 2); break; }
-      if (s.flags.catty_wants_fish && hasItem(s, 'fish')) {
+      if (s.flags.tabby_wants_fish && hasItem(s, 'fish')) {
         s.flags.can_reach_balloon = true;
-        say(s, 'Catty meows — she\'ll hold something for you. Check the toy box!', 3);
+        say(s, 'Tabby meows — she\'ll hold something for you. Check the toy box!', 3);
       } else {
         say(s, 'The balloon is tangled too high to reach.', 2.5);
       }
       break;
     case 'balloon':
-      say(s, "The balloon sways in the oak. Catty could reach it — if she'd fetch it for you.", 3);
+      say(s, "The balloon sways in the oak. Tabby could reach it — if she'd fetch it for you.", 3);
       break;
     case 'shed': say(s, 'Locked tight.', 2); break;
     case 'gate': say(s, 'The gate squeaks but won\'t budge.', 2); break;
     case 'stove': say(s, 'The stove is cold.', 2); break;
     case 'window': say(s, 'Rain streaks the glass.', 2); break;
-    case 'poster': say(s, 'An astronaut poster. Lou touches it gently.', 2); break;
-    case 'bed': say(s, 'Lou\'s bed. Bumpy sheets.', 2); break;
+    case 'poster': say(s, 'An astronaut poster. Ned touches it gently.', 2); break;
+    case 'bed': say(s, 'Ned\'s bed. Bumpy sheets.', 2); break;
     case 'tv': say(s, 'Static snow on the dead channel.', 2); break;
     case 'hydrant': say(s, 'A fire hydrant.', 2); break;
     case 'sign': say(s, 'FOR SALE. The house has been empty for years.', 2); break;
@@ -202,19 +202,19 @@ function useHotspot(s, id) {
 
 // TALK on hotspot
 function talkHotspot(s, id) {
-  if (id === 'catty') {
+  if (id === 'tabby') {
     if (s.invItem === 'fish' || s.invItem === 'deluxe') {
-      // feed Catty
+      // feed Tabby
       take(s, s.invItem);
-      s.flags.fed_catty = true;
-      s.flags.catty_wants_fish = false;
+      s.flags.fed_tabby = true;
+      s.flags.tabby_wants_fish = false;
       s.flags.can_reach_balloon = true;
-      s.flags.catty_met_balloon = true;
+      s.flags.tabby_met_balloon = true;
       s.invItem = null;
-      say(s, 'Catty devours it instantly and meows proudly — she\'ll hold something for you. Check the toy box!', 4);
+      say(s, 'Tabby devours it instantly and meows proudly — she\'ll hold something for you. Check the toy box!', 4);
       return;
     }
-    openDialog(s, 'catty');
+    openDialog(s, 'tabby');
     return;
   }
   if (id === 'sofa' && !s.flags.got_key) {
@@ -239,19 +239,19 @@ function useItemOn(s, itemId, hotspotId) {
   for (const [a, b, res] of COMBINES) {
     if ((itemId === a && hotspotId === null) || false) {}
   }
-  if (itemId === 'hotdog' && hotspotId === 'catty') {
-    take(s, 'hotdog'); s.flags.fed_catty = true; s.flags.can_reach_balloon = true;
-    say(s, 'Catty snatches the hot dog and meows — she\'ll hold something for you. Check the toy box!', 4);
+  if (itemId === 'hotdog' && hotspotId === 'tabby') {
+    take(s, 'hotdog'); s.flags.fed_tabby = true; s.flags.can_reach_balloon = true;
+    say(s, 'Tabby snatches the hot dog and meows — she\'ll hold something for you. Check the toy box!', 4);
     return true;
   }
-  if (itemId === 'fish' && hotspotId === 'catty') {
-    take(s, 'fish'); s.flags.fed_catty = true; s.flags.can_reach_balloon = true;
-    say(s, 'Catty devours the fish and meows proudly — check the toy box!', 4);
+  if (itemId === 'fish' && hotspotId === 'tabby') {
+    take(s, 'fish'); s.flags.fed_tabby = true; s.flags.can_reach_balloon = true;
+    say(s, 'Tabby devours the fish and meows proudly — check the toy box!', 4);
     return true;
   }
-  if (itemId === 'deluxe' && hotspotId === 'catty') {
-    take(s, 'deluxe'); s.flags.fed_catty = true; s.flags.can_reach_balloon = true;
-    say(s, 'Catty loses her mind over the deluxe dog. Toy box!', 4);
+  if (itemId === 'deluxe' && hotspotId === 'tabby') {
+    take(s, 'deluxe'); s.flags.fed_tabby = true; s.flags.can_reach_balloon = true;
+    say(s, 'Tabby loses her mind over the deluxe dog. Toy box!', 4);
     return true;
   }
   if (itemId === 'book' && hotspotId === 'poster') {
@@ -297,9 +297,9 @@ function clickHotspot(s, hotspotId) {
     return;
   }
   if (s.icon === 'walk') {
-    // walk = move Lou near hotspot then look
+    // walk = move Ned near hotspot then look
     s.playerX = h.x; s.playerY = h.y + h.h * 0.5;
-    say(s, `Lou walks to the ${h.label}.`, 1.5);
+    say(s, `Ned walks to the ${h.label}.`, 1.5);
   } else if (s.icon === 'look') {
     say(s, lookText(s, hotspotId), 3.5);
   } else if (s.icon === 'talk') {

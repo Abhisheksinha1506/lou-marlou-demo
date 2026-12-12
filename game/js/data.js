@@ -1,7 +1,5 @@
-// The Adventures of Lou, Marlou (demo) — tribute data
-// Evidence: 2001 Tiao Productions point-and-click adventure demo.
 // Icon interface (WALK/LOOK/TALK/USE + inventory), dialog trees with
-// questions, item combine, save/load, Catty the cat, "first chapter"
+// questions, item combine, save/load, Tabby the cat, "first chapter"
 // scope. Gameplay invented in the recovered fiction's spirit.
 
 (function (root) {
@@ -14,7 +12,7 @@ const SCENES = {
     name: 'Maple Street',
     sky: ['#7a4a6a', '#d88a5a'], ground: '#3a2c22',
     hotspots: [
-      { id: 'catty', label: 'Catty', x: 0.62, y: 0.55, w: 0.16, h: 0.3 },
+      { id: 'tabby', label: 'Tabby', x: 0.62, y: 0.55, w: 0.16, h: 0.3 },
       { id: 'door', label: 'Front Door', x: 0.08, y: 0.3, w: 0.14, h: 0.5 },
       { id: 'hydrant', label: 'Hydrant', x: 0.3, y: 0.62, w: 0.08, h: 0.22 },
       { id: 'sign', label: 'For Sale Sign', x: 0.44, y: 0.4, w: 0.1, h: 0.4 },
@@ -67,12 +65,12 @@ const SCENES = {
 
 // Items
 const ITEMS = {
-  hotdog:   { name: 'Hot Dog',          desc: 'A warm hot dog. Catty might like it.' },
-  fish:     { name: 'Tinned Fish',      desc: 'Cat food, technically. Catty disagrees.' },
+  hotdog:   { name: 'Hot Dog',          desc: 'A warm hot dog. Tabby might like it.' },
+  fish:     { name: 'Tinned Fish',      desc: 'Cat food, technically. Tabby disagrees.' },
   deluxe:   { name: 'Deluxe Hot Dog',   desc: 'Hot dog + ketchup. A masterpiece.' },
-  book:     { name: 'Dusty Book',      desc: '"Marlou and the Stolen Moon". A kids book.' },
+  book:     { name: 'Dusty Book',      desc: '"Biscuit and the Stolen Moon". A kids book.' },
   key:      { name: 'Brass Key',        desc: 'Small brass key. Fits something upstairs.' },
-  balloon:  { name: 'Red Balloon',      desc: 'Marlou\'s balloon, caught in the oak.' },
+  balloon:  { name: 'Red Balloon',      desc: 'Biscuit\'s balloon, caught in the oak.' },
   sandwich: { name: 'Sandwich',         desc: 'Lunch, forgotten since morning.' },
 };
 
@@ -85,7 +83,7 @@ COMBINES.length = 0;
 COMBINES.push(['hotdog', 'sandwich', 'deluxe']); // "deluxe" = hot dog with sandwich? eh
 // simpler real combine: book + ??? — keep ONE combine that makes sense:
 COMBINES.length = 0;
-COMBINES.push(['fish', 'hotdog', 'deluxe']);   // Catty\'s favorite surf-and-turf? fine, it's a demo
+COMBINES.push(['fish', 'hotdog', 'deluxe']);   // Tabby\'s favorite surf-and-turf? fine, it's a demo
 
 const ICONS = ['walk', 'look', 'talk', 'use'];
 

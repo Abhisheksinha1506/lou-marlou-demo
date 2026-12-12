@@ -1,4 +1,4 @@
-// Lou & Marlou — headless smoke test
+// Oak Tree Balloon — headless smoke test
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -39,25 +39,25 @@ SIM.setIcon(s, 'use'); ok(s.icon === 'use', 'set use icon');
 
 // 4. LOOK describes
 SIM.setIcon(s, 'look');
-SIM.clickHotspot(s, 'catty');
+SIM.clickHotspot(s, 'tabby');
 ok(s.msg.length > 0, 'look produces description');
 
-// 5. TALK Catty opens dialog
+// 5. TALK Tabby opens dialog
 SIM.setIcon(s, 'talk');
-SIM.clickHotspot(s, 'catty');
-ok(s.dialog !== null && s.dialog.who === 'catty', 'catty dialog opens');
+SIM.clickHotspot(s, 'tabby');
+ok(s.dialog !== null && s.dialog.who === 'tabby', 'tabby dialog opens');
 ok(s.dialog.options.length === 1, 'first meeting shows only greeting');
 SIM.dialogAdvance(s);
 ok(s.dialog === null, 'dialog closes after options');
-ok(s.flags.met_catty === true, 'met_catty flag set');
+ok(s.flags.met_tabby === true, 'met_tabby flag set');
 
 // 6. gated dialog options appear after flags
-s.flags.catty_wants_fish = true;
-SIM.clickHotspot(s, 'catty');
+s.flags.tabby_wants_fish = true;
+SIM.clickHotspot(s, 'tabby');
 ok(s.dialog.options.length >= 3, 'gated options unlock after flags');
-// advance through to the 'Fish?'/'Did you lose' options to set catty_hint
+// advance through to the 'Fish?'/'Did you lose' options to set tabby_hint
 for (let i = 0; i < 6 && s.dialog; i++) SIM.dialogAdvance(s);
-ok(s.flags.catty_hint === true || s.dialog === null, 'dialog chain completes');
+ok(s.flags.tabby_hint === true || s.dialog === null, 'dialog chain completes');
 
 // 7. door locked -> need key
 click(s, 'street', 'door', 'use');
@@ -92,15 +92,15 @@ SIM.give(s, 'hotdog');
 ok(SIM.combineItems(s, 'fish', 'hotdog'), 'combine fish+hotdog -> deluxe');
 ok(s.inventory.includes('deluxe') && !s.inventory.includes('fish') && !s.inventory.includes('hotdog'), 'combine consumes inputs');
 
-// 12. feed Catty deluxe -> can_reach_balloon
+// 12. feed Tabby deluxe -> can_reach_balloon
 s.sceneId = 'street'; s.invItem = 'deluxe';
-SIM.talkHotspot(s, 'catty');
-ok(s.flags.can_reach_balloon === true, 'feeding Catty enables balloon');
-ok(s.flags.fed_catty === true, 'fed_catty flag');
+SIM.talkHotspot(s, 'tabby');
+ok(s.flags.can_reach_balloon === true, 'feeding Tabby enables balloon');
+ok(s.flags.fed_tabby === true, 'fed_tabby flag');
 
 // 13. balloon: toybox gives balloon -> ending
 click(s, 'bedroom', 'toybox', 'use');
-ok(s.inventory.includes('balloon'), 'toybox gives balloon (catty fetched)');
+ok(s.inventory.includes('balloon'), 'toybox gives balloon (tabby fetched)');
 ok(s.scene === 'ending', 'taking balloon -> ending');
 
 // 14. full walkthrough sanity: fresh game, alternate path with fish only
@@ -112,11 +112,11 @@ ok(s2.sceneId === 'bedroom', 'fresh-game key path works');
 
 // 15. LOOK variants by flag
 const s3 = SIM.newGame(); SIM.start(s3);
-SIM.setIcon(s3, 'look'); SIM.clickHotspot(s3, 'catty');
+SIM.setIcon(s3, 'look'); SIM.clickHotspot(s3, 'tabby');
 const t1 = s3.msg;
-s3.flags.met_catty = true;
-SIM.clickHotspot(s3, 'catty');
-ok(s3.msg !== t1, 'catty look text changes after meeting');
+s3.flags.met_tabby = true;
+SIM.clickHotspot(s3, 'tabby');
+ok(s3.msg !== t1, 'tabby look text changes after meeting');
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

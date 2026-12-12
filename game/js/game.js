@@ -1,4 +1,4 @@
-// The Adventures of Lou, Marlou — shell: input, icon bar, inventory,
+// Oak Tree Balloon — shell: input, icon bar, inventory,
 // dialog, scene clicks, loop
 (function () {
 'use strict';
