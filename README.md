@@ -1,5 +1,7 @@
 # The Adventures of Lou & Marlou — Tribute
 
+![Concept art: Lou and his cat Marlou plan how to rescue a red balloon snagged high in the backyard oak.](docs/concept-art.svg)
+
 A playable HTML5 tribute to the 2001 Tiao Productions point-and-click adventure demo. Guide Lou and his cat Marlou through five hand-drawn scenes using the classic icon-verb interface — Walk, Look, Talk, Use — with an inventory, item combining, and branching dialog trees.
 
 ## Overview
